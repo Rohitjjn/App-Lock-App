@@ -1,3 +1,14 @@
+## 2026-12-07 — Field Ledger visual restyle (UI only)
+- Changed: the whole interface is re-cut as a "Field Ledger" — cool paper (#EFF0EA), green stamp (#1F6B57), clay for paused, gold for needs-attention; square-cut cards (3/6/8dp) with hairlines and no shadows; a shared ledger vocabulary in `ui/Ledger.kt` (section rule, entry card, stamp, figure, ruled tab, ruled search field, square icon button).
+- Changed: IBM Plex Sans + Serif bundled in `res/font` (SIL OFL 1.1, licence included) and wired through `ui/theme/Type.kt`; clock-style options that used system faces now resolve to the bundled families.
+- Changed: app library rebuilt as a ruled register (footed counts, green column margin on locked entries, ruled tabs, ruled search); settings rebuilt as ruled groups with stamped permission states; bottom navigation rebuilt as a ruled footer; lock screen gets a square icon plate and a serif app name; onboarding loses its tracked all-caps eyebrows and shadowed mark.
+- Unchanged by design: no ViewModel, repository, database, service, preference key or test tag changed. All saved user choices (theme, accent, clock style, lock method) keep working.
+- Removed tells: cream-and-terracotta palette, gradient shield mascot, tracked all-caps eyebrow labels, pill navigation/filters/status, card shadows, emoji in UI copy, radii above 10dp outside the pattern dot.
+- Added: `ui/design/LedgerScreenshotTest.kt` (Roborazzi) and `AppLibraryLedgerPreview` so CI can record the library in both themes; `tools/render-design-boards.py` and `tools/build-guide.js` regenerate the design boards and the guide.
+- Docs: `docs/design/design-guide.md`, `outputs/SafeLock-Design-Guide.docx`, `docs/design/field-ledger-theme.json`.
+- Tested: PARTIAL — all 59 Kotlin sources parsed with a Kotlin grammar before and after (0 new parse errors; the 3 pre-existing Theme.kt artefacts are unchanged), palette and every text pair measured with the theme/contrast checkers (AA or better), design boards rendered and reviewed. Android compilation, lint, unit tests and Roborazzi capture NOT run: no JDK/Android SDK in this environment. Device tests unchanged and still required.
+- Related: branch arena/38972450-app-lock-app.
+
 ## 2026-10-14 — Loop 2 lifecycle and shared credential policy
 - Changed: detector readiness/stable-target rechecks; singleTask target generations and biometric cancellation; shared persisted credential cooldown; executor cleanup; live settings cooldown panels; Lock apps again control; accurate onboarding/guide claims.
 - Tests: GitHub run38518301076 at170818c passed23 JVM tests across9 suites, lint0errors/187other findings, debug and instrumentation APK compilation.11 host core groups passed. Device execution/original-key upgrades/exhaustive audit remain unverified.

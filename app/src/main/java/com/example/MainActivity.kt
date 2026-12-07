@@ -21,7 +21,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
@@ -45,6 +44,8 @@ import com.example.ui.AppListScreen
 import com.example.ui.MainViewModel
 import com.example.ui.SettingsScreen
 import com.example.ui.ProtectionStatusPill
+import com.example.ui.LedgerStamp
+import com.example.ui.StampTone
 import com.example.ui.AppScreenState
 import com.example.ui.SplashScreenContent
 import com.example.ui.IntroScreensContent
@@ -340,63 +341,29 @@ class MainActivity : FragmentActivity() {
             bottomBar = {
                 Column {
                     androidx.compose.material3.HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f)
+                        color = MaterialTheme.colorScheme.outlineVariant
                     )
-                    NavigationBar(
-                        modifier = Modifier.testTag("main_bottom_nav"),
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        tonalElevation = 2.dp
+                    androidx.compose.foundation.layout.Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.background)
+                            .navigationBarsPadding()
+                            .testTag("main_bottom_nav"),
+                        horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
-                        NavigationBarItem(
+                        LedgerNavItem(
+                            label = "App library",
+                            count = if (lockedCount > 0) lockedCount.toString() else null,
                             selected = selectedTab == 0,
                             onClick = { selectedTab = 0 },
-                            label = { Text("Apps") },
-                            icon = {
-                                androidx.compose.material3.BadgedBox(
-                                    badge = {
-                                        if (lockedCount > 0) {
-                                            androidx.compose.material3.Badge(
-                                                containerColor = MaterialTheme.colorScheme.primary,
-                                                contentColor = MaterialTheme.colorScheme.onPrimary
-                                            ) {
-                                                Text(lockedCount.toString())
-                                            }
-                                        }
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = if (selectedTab == 0) Icons.Filled.Lock else Icons.Outlined.Lock,
-                                        contentDescription = "App list protection tab"
-                                    )
-                                }
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            modifier = Modifier.testTag("tab_app_list")
+                            tag = "tab_app_list"
                         )
-                        NavigationBarItem(
+                        LedgerNavItem(
+                            label = "Settings",
+                            count = null,
                             selected = selectedTab == 1,
                             onClick = { selectedTab = 1 },
-                            label = { Text("Settings") },
-                            icon = {
-                                Icon(
-                                    imageVector = if (selectedTab == 1) Icons.Filled.Settings else Icons.Outlined.Settings,
-                                    contentDescription = "Security and locks settings tab"
-                                )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            modifier = Modifier.testTag("tab_settings")
+                            tag = "tab_settings"
                         )
                     }
                 }
@@ -531,12 +498,12 @@ class MainActivity : FragmentActivity() {
                                 colors = CardDefaults.cardColors(
                                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
                                 ),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.small,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Text(
-                                        text = "⚡ Welcome to SafeLock App Protection",
+                                        text = "Welcome to SafeLock",
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp,
                                         color = MaterialTheme.colorScheme.primary
@@ -738,9 +705,9 @@ class MainActivity : FragmentActivity() {
                         RealmeOemHelper.getRealmeSettingsInstructions().forEachIndexed { index, instruction ->
                             Card(
                                 colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 ),
-                                shape = RoundedCornerShape(8.dp),
+                                shape = MaterialTheme.shapes.small,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -750,7 +717,7 @@ class MainActivity : FragmentActivity() {
                                     Box(
                                         modifier = Modifier
                                             .size(20.dp)
-                                            .clip(RoundedCornerShape(10.dp))
+                                            .clip(MaterialTheme.shapes.extraSmall)
                                             .background(MaterialTheme.colorScheme.primaryContainer),
                                         contentAlignment = Alignment.Center
                                     ) {
@@ -930,5 +897,51 @@ class MainActivity : FragmentActivity() {
             cur = cur.baseContext
         }
         return null
+    }
+
+    /**
+     * The ledger's footer: a ruled label with the count of locked apps in the
+     * right-hand column, the way a register foots a page. No floating pill, no
+     * badge bubble — the rule under the label is what shows the active page.
+     */
+    @Composable
+    fun androidx.compose.foundation.layout.RowScope.LedgerNavItem(
+        label: String,
+        count: String?,
+        selected: Boolean,
+        onClick: () -> Unit,
+        tag: String
+    ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .testTag(tag)
+                .clickable(onClick = onClick)
+                .padding(top = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (selected) MaterialTheme.colorScheme.onBackground
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (count != null) {
+                    LedgerStamp(label = count, tone = StampTone.Quiet)
+                }
+            }
+            Spacer(modifier = Modifier.height(9.dp))
+            Box(
+                modifier = Modifier
+                    .width(if (selected) 28.dp else 0.dp)
+                    .height(2.dp)
+                    .background(MaterialTheme.colorScheme.primary)
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+        }
     }
 }

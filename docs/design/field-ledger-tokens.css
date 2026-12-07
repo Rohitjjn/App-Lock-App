@@ -1,0 +1,46 @@
+/* Field Ledger: A reading-room register for a personal app lock: cool white paper, green-ruled column margins, ink-black-green type, and colour used only as a stamp that says locked, paused or needs attention. Type is IBM Plex, bundled with the app. */
+:root {
+  --color-bg: #EFF0EA;
+  --color-surface: #F7F8F4;
+  --color-text: #19211D;
+  --color-muted: #5B655E;
+  --color-accent: #1F6B57;
+  --color-accent-text: #F7F8F4;
+  --color-paused: #A3522E;
+  --color-attention: #7A5B22;
+  --color-rule: #D8DBD0;
+  --accent-50: #eff7f4;
+  --accent-100: #daede6;
+  --accent-200: #b4dbcd;
+  --accent-300: #88c7b2;
+  --accent-400: #64ac95;
+  --accent-500: #48907a;
+  --accent-600: #2e7863;
+  --accent-700: #10614d;
+  --accent-800: #074536;
+  --accent-900: #002c21;
+  --neutral-50: #f5f6ed;
+  --neutral-100: #e7e9e0;
+  --neutral-200: #d1d2c9;
+  --neutral-300: #b7b8b0;
+  --neutral-400: #9b9c94;
+  --neutral-500: #808179;
+  --neutral-600: #696a62;
+  --neutral-700: #52534c;
+  --neutral-800: #3a3b34;
+  --neutral-900: #24251e;
+  --font-display: "IBM Plex Serif", Georgia, 'Times New Roman', serif;
+  --font-body: "IBM Plex Sans", 'Helvetica Neue', Arial, sans-serif;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --step--2: 0.694rem;
+  --step--1: 0.833rem;
+  --step-0: 1.000rem;
+  --step-1: 1.200rem;
+  --step-2: 1.440rem;
+  --step-3: 1.728rem;
+  --step-4: 2.074rem;
+  --step-5: 2.488rem;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

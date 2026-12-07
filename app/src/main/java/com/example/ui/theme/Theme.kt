@@ -20,79 +20,83 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
 private val LightColorScheme = lightColorScheme(
-    primary = SafeLockClay,
-    onPrimary = Color.White,
-    primaryContainer = SafeLockClayContainer,
-    onPrimaryContainer = Color(0xFF47190D),
-    secondary = SafeLockSage,
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE3EBE2),
-    onSecondaryContainer = Color(0xFF1B3526),
-    tertiary = SafeLockGold,
-    onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFF5E4CF),
-    onTertiaryContainer = Color(0xFF3E2813),
-    error = Color(0xFFB3261E),
-    onError = Color.White,
-    errorContainer = Color(0xFFF9DEDC),
-    onErrorContainer = Color(0xFF410E0B),
-    background = SafeLockCanvas,
-    onBackground = SafeLockInk,
-    surface = SafeLockSurface,
-    onSurface = SafeLockInk,
-    surfaceVariant = SafeLockSurfaceRaised,
-    onSurfaceVariant = SafeLockInkMuted,
-    outline = SafeLockOutline,
-    outlineVariant = Color(0xFFECE4DC),
-    inverseSurface = Color(0xFF322D28),
-    inverseOnSurface = Color(0xFFF5F0EA),
-    inversePrimary = Color(0xFFFFB59B),
-    scrim = Color(0xFF000000),
-    surfaceTint = SafeLockClay
+    primary = SlStampGreen,
+    onPrimary = SlColumn,
+    primaryContainer = SlStampGreenWash,
+    onPrimaryContainer = SlStampGreenInk,
+    secondary = SlStampClay,
+    onSecondary = SlColumn,
+    secondaryContainer = SlStampClayWash,
+    onSecondaryContainer = Color(0xFF4A2110),
+    tertiary = SlVellumGold,
+    onTertiary = SlColumn,
+    tertiaryContainer = SlVellumGoldWash,
+    onTertiaryContainer = Color(0xFF3E2E0C),
+    error = SlAlert,
+    onError = SlColumn,
+    errorContainer = SlAlertWash,
+    onErrorContainer = Color(0xFF3E1109),
+    background = SlPaper,
+    onBackground = SlInk,
+    surface = SlColumn,
+    onSurface = SlInk,
+    surfaceVariant = SlColumnShade,
+    onSurfaceVariant = SlInkMuted,
+    outline = SlRuleStrong,
+    outlineVariant = SlRule,
+    inverseSurface = SlInk,
+    inverseOnSurface = SlPaper,
+    inversePrimary = SlNightStampGreen,
+    scrim = Color(0xFF0B0F0C),
+    surfaceTint = SlStampGreen
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = SafeLockDarkClay,
-    onPrimary = Color(0xFF37180E),
-    primaryContainer = SafeLockDarkClayContainer,
-    onPrimaryContainer = Color(0xFFFFD9CB),
-    secondary = SafeLockDarkSage,
-    onSecondary = Color(0xFF203328),
-    secondaryContainer = Color(0xFF33483A),
-    onSecondaryContainer = Color(0xFFD4E5D4),
-    tertiary = SafeLockDarkGold,
-    onTertiary = Color(0xFF38220D),
-    tertiaryContainer = Color(0xFF523B23),
-    onTertiaryContainer = Color(0xFFF8DDBB),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = SafeLockDarkCanvas,
-    onBackground = SafeLockDarkInk,
-    surface = SafeLockDarkSurface,
-    onSurface = SafeLockDarkInk,
-    surfaceVariant = SafeLockDarkSurfaceRaised,
-    onSurfaceVariant = SafeLockDarkInkMuted,
-    outline = SafeLockDarkOutline,
-    outlineVariant = Color(0xFF3B352F),
-    inverseSurface = Color(0xFFEAE2D9),
-    inverseOnSurface = Color(0xFF322D28),
-    inversePrimary = SafeLockClay,
+    primary = SlNightStampGreen,
+    onPrimary = SlNightPaper,
+    primaryContainer = SlNightStampGreenWash,
+    onPrimaryContainer = SlNightStampGreenInk,
+    secondary = SlNightStampClay,
+    onSecondary = SlNightPaper,
+    secondaryContainer = SlNightStampClayWash,
+    onSecondaryContainer = Color(0xFFF6D8C8),
+    tertiary = SlNightVellumGold,
+    onTertiary = SlNightPaper,
+    tertiaryContainer = SlNightVellumGoldWash,
+    onTertiaryContainer = Color(0xFFF3E2BC),
+    error = SlNightAlert,
+    onError = SlNightPaper,
+    errorContainer = SlNightAlertWash,
+    onErrorContainer = Color(0xFFFFD9D0),
+    background = SlNightPaper,
+    onBackground = SlNightInk,
+    surface = SlNightColumn,
+    onSurface = SlNightInk,
+    surfaceVariant = SlNightColumnShade,
+    onSurfaceVariant = SlNightInkMuted,
+    outline = SlNightRuleStrong,
+    outlineVariant = SlNightRule,
+    inverseSurface = SlNightInk,
+    inverseOnSurface = SlNightPaper,
+    inversePrimary = SlStampGreen,
     scrim = Color(0xFF000000),
-    surfaceTint = SafeLockDarkClay
+    surfaceTint = SlNightStampGreen
 )
 
-private val SafeLockShapes = Shapes(
-    extraSmall = RoundedCornerShape(10.dp),
-    small = RoundedCornerShape(14.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(32.dp)
+/**
+ * Corners stay small and consistent: a sheet of paper has a square edge, so the
+ * ledger reads through rules and column margins, not through borrowed radii.
+ */
+private val LedgerShapes = Shapes(
+    extraSmall = RoundedCornerShape(3.dp),
+    small = RoundedCornerShape(4.dp),
+    medium = RoundedCornerShape(6.dp),
+    large = RoundedCornerShape(8.dp),
+    extraLarge = RoundedCornerShape(10.dp)
 )
 
 val LocalDarkTheme = staticCompositionLocalOf { false }
-val LocalAccentColor = staticCompositionLocalOf { SafeLockClay }
+val LocalAccentColor = staticCompositionLocalOf { SlStampGreen }
 
 @Composable
 fun MyApplicationTheme(
@@ -105,7 +109,7 @@ fun MyApplicationTheme(
     val app = context.applicationContext as? com.example.AppLockApplication
     val storedAccent = accentColorHex ?: app?.encryptedPrefs?.getAccentColorHex() ?: "Default"
     val isDefaultAccent = storedAccent.equals("Default", ignoreCase = true)
-    val defaultAccent = if (darkTheme) SafeLockDarkClay else SafeLockClay
+    val defaultAccent = if (darkTheme) SlNightStampGreen else SlStampGreen
     val accent = if (isDefaultAccent) {
         defaultAccent
     } else {
@@ -117,17 +121,22 @@ fun MyApplicationTheme(
     }
 
     val baseScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val surfaceForContainer = if (darkTheme) SafeLockDarkSurface else SafeLockSurface
-    val accentContainer = accent.copy(alpha = if (darkTheme) 0.20f else 0.12f)
+    // Keep a user's saved accent legible on the paper: a container is the accent
+    // washed into the column colour, and the label on it is picked by luminance
+    // so a pale saved accent never produces paper-on-paper text.
+    val surfaceForContainer = if (darkTheme) SlNightColumn else SlColumn
+    val accentContainer = accent.copy(alpha = if (darkTheme) 0.22f else 0.14f)
         .compositeOver(surfaceForContainer)
-    val onAccentContainer = if (accentContainer.luminance() > 0.42f) SafeLockInk else Color.White
+    val inkOnLight = if (darkTheme) SlNightInk else SlInk
+    val onAccentContainer = if (accentContainer.luminance() > 0.42f) inkOnLight else SlColumn
+    val onAccent = if (accent.luminance() > 0.45f) inkOnLight else SlColumn
     val colorScheme = if (isDefaultAccent) {
         baseScheme
     } else {
         baseScheme.copy(
             primary = accent,
-            onPrimary = if (accent.luminance() > 0.20f) SafeLockInk else Color.White,
-            onTertiary = if (accent.luminance() > 0.20f) SafeLockInk else Color.White,
+            onPrimary = onAccent,
+            onTertiary = onAccent,
             primaryContainer = accentContainer,
             onPrimaryContainer = onAccentContainer,
             tertiary = accent,
@@ -158,7 +167,7 @@ fun MyApplicationTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,
-            shapes = SafeLockShapes,
+            shapes = LedgerShapes,
             content = content
         )
     }

@@ -509,7 +509,7 @@ fun LockScreen(
     }
 
     androidx.compose.runtime.CompositionLocalProvider(com.example.ui.theme.LocalAccentColor provides accentColor) {
-        ProvideTextStyle(value = androidx.compose.ui.text.TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif)) {
+        ProvideTextStyle(value = androidx.compose.ui.text.TextStyle(fontFamily = com.example.ui.theme.PlexSans)) {
             Box(
                 modifier = modifier
                     .fillMaxSize()
@@ -607,10 +607,11 @@ fun LockScreen(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(80.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(textColor.copy(alpha = 0.05f))
-                            .padding(2.dp),
+                            .size(84.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(textColor.copy(alpha = 0.04f))
+                            .border(1.dp, textColor.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
+                            .padding(3.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         if (safeAppIconBitmap != null) {
@@ -618,8 +619,8 @@ fun LockScreen(
                                 bitmap = safeAppIconBitmap,
                                 contentDescription = "Target Locked App Icon AppIcon",
                                 modifier = Modifier
-                                    .size(64.dp)
-                                    .clip(RoundedCornerShape(16.dp))
+                                    .size(68.dp)
+                                    .clip(RoundedCornerShape(4.dp))
                                     .testTag("locked_app_icon")
                             )
                         } else {
@@ -645,10 +646,13 @@ fun LockScreen(
                     } else {
                         Text(
                             text = appName,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontFamily = com.example.ui.theme.PlexSerif,
+                            fontSize = 22.sp,
+                            lineHeight = 27.sp,
+                            fontWeight = FontWeight.Medium,
                             color = textColor,
-                            modifier = Modifier.testTag("locked_app_name")
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 24.dp).testTag("locked_app_name")
                         )
                     }
 
@@ -680,8 +684,8 @@ fun LockScreen(
 
                                 Box(
                                     modifier = Modifier
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .then(if (borderStroke != null) Modifier.border(borderStroke, RoundedCornerShape(8.dp)) else Modifier)
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .then(if (borderStroke != null) Modifier.border(borderStroke, RoundedCornerShape(4.dp)) else Modifier)
                                         .background(containerColor)
                                         .padding(horizontal = 8.dp, vertical = 4.dp),
                                     contentAlignment = Alignment.Center
@@ -1110,11 +1114,11 @@ fun AnimatedFingerprintScanner(
         Spacer(modifier = Modifier.height(14.dp))
 
         Text(
-            text = "TAP TO SCAN FINGERPRINT",
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
+            text = "Tap to scan your fingerprint",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
             color = textColor,
-            letterSpacing = 2.sp,
+            letterSpacing = 0.sp,
             textAlign = TextAlign.Center
         )
 
@@ -1210,14 +1214,14 @@ fun getShapeFromPref(shapeName: String): androidx.compose.ui.graphics.Shape {
 fun getFontFamilyFromPref(fontName: String): FontFamily {
     return when (fontName) {
         "Default", "System" -> FontFamily.Default
-        "Serif" -> FontFamily.Serif
+        "Serif" -> com.example.ui.theme.PlexSerif
         "Monospace" -> FontFamily.Monospace
         "Cursive" -> FontFamily.Cursive
-        "Sans-Serif" -> FontFamily.SansSerif
+        "Sans-Serif" -> com.example.ui.theme.PlexSans
         "Roboto" -> FontFamily.Default
-        "Elegant Serif" -> FontFamily.Serif
+        "Elegant Serif" -> com.example.ui.theme.PlexSerif
         "Modern Typewriter" -> FontFamily.Monospace
-        "Grotesque Bold" -> FontFamily.SansSerif
+        "Grotesque Bold" -> com.example.ui.theme.PlexSans
         "Handwritten" -> FontFamily.Cursive
         else -> FontFamily.Default
     }

@@ -398,30 +398,30 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Spacer(modifier = Modifier.height(12.dp))
-            PageEyebrow(text = "YOUR SPACE")
+            Spacer(modifier = Modifier.height(6.dp))
+            PageEyebrow(text = "Settings")
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Settings",
+                text = "How SafeLock behaves",
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.testTag("settings_title")
             )
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Make protection feel like yours.",
+                text = "Every choice on this page is saved on this device only.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // 0. App Shield Configuration Group
             CategoryHeading(text = "App shield")
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                shape = MaterialTheme.shapes.large
+            // The master shield is the page's focus, so it alone carries the
+            // green wash and the top rule.
+            LedgerCard(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                highlighted = isShieldEnabled
             ) {
                 SettingsSwitchRow(
                     title = "App Shield Protection",
@@ -435,19 +435,12 @@ fun SettingsScreen(
 
             // 1. Authentication Configuration Group
             CategoryHeading(text = "AUTHENTICATION")
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                shape = MaterialTheme.shapes.large
-            ) {
+            LedgerCard {
                 Column {
                     // Lock Method Selectors Row
                     SelectionLockMethodRow(viewModel = viewModel)
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     val isMultiLockEnabled by viewModel.isMultiLockEnabled.collectAsStateWithLifecycle()
                     val currentLockMethod by viewModel.lockMethod.collectAsStateWithLifecycle()
@@ -461,7 +454,7 @@ fun SettingsScreen(
                             icon = Icons.Default.Fingerprint,
                             tag = "single_biometric_switch"
                         )
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                        LedgerRule(startInset = 54.dp)
                     }
 
                     // Change PIN action
@@ -473,7 +466,7 @@ fun SettingsScreen(
                         tag = "change_pin_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Change Pattern action
                     SettingsActionRow(
@@ -484,7 +477,7 @@ fun SettingsScreen(
                         tag = "change_pattern_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Change Password action
                     SettingsActionRow(
@@ -495,7 +488,7 @@ fun SettingsScreen(
                         tag = "change_password_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     val isAppLaunchBiometricEnabled by viewModel.isAppLaunchBiometricEnabled.collectAsStateWithLifecycle()
                     SettingsSwitchRow(
@@ -507,7 +500,7 @@ fun SettingsScreen(
                         tag = "app_launch_biometric_switch"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     SettingsSwitchRow(
                         title = "Auto-Prompt Biometrics",
@@ -522,14 +515,7 @@ fun SettingsScreen(
 
             // 2. Security validation group
             CategoryHeading(text = "SECURITY VALIDATION")
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                shape = MaterialTheme.shapes.large
-            ) {
+            LedgerCard {
                 Column {
                     // Security Question Config Link
                     SettingsActionRow(
@@ -540,7 +526,7 @@ fun SettingsScreen(
                         tag = "security_question_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Intruder Selfie Switch
                     SettingsSwitchRow(
@@ -552,7 +538,7 @@ fun SettingsScreen(
                         tag = "intruder_selfie_switch"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Hide App Icon Switch
                     SettingsSwitchRow(
@@ -564,7 +550,7 @@ fun SettingsScreen(
                         tag = "hide_app_icon_switch"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // View Intruder Selfies Log
                     SettingsActionRow(
@@ -575,7 +561,7 @@ fun SettingsScreen(
                         tag = "view_selfies_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     SettingsSwitchRow(
                         title = "Advance Uninstall Protection",
@@ -590,14 +576,7 @@ fun SettingsScreen(
 
             // 2.5 System Permissions / Diagnostics Group
             CategoryHeading(text = "SYSTEM PERMISSIONS")
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                shape = MaterialTheme.shapes.large
-            ) {
+            LedgerCard {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = "To ensure flawless locked application tracking and device background runtime stability, configure all permission states below:",
@@ -663,14 +642,7 @@ fun SettingsScreen(
 
             // 3. User Experience & System group
             CategoryHeading(text = "SYSTEM & UX OPTIONS")
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                shape = MaterialTheme.shapes.large
-            ) {
+            LedgerCard {
                 Column {
                     // Change Theme
                     SettingsActionRow(
@@ -685,7 +657,7 @@ fun SettingsScreen(
                         tag = "change_theme_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // App accent color
                     SettingsActionRow(
@@ -711,7 +683,7 @@ fun SettingsScreen(
                         tag = "change_accent_color_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Lock Screen Clock Style
                     SettingsActionRow(
@@ -724,7 +696,7 @@ fun SettingsScreen(
 
 
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Lock Timeout Setting
                     SettingsActionRow(
@@ -741,7 +713,7 @@ fun SettingsScreen(
                         tag = "change_timeout_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Lock Re-Lock Behavior Setting
                     SettingsActionRow(
@@ -756,7 +728,7 @@ fun SettingsScreen(
                         tag = "change_relock_behavior_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Vibration Switch
                     SettingsSwitchRow(
@@ -768,7 +740,7 @@ fun SettingsScreen(
                         tag = "vibrate_toggle_row"
                     )
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+                    LedgerRule(startInset = 54.dp)
 
                     // Realme OEM optimization launcher button
                     SettingsActionRow(
@@ -783,13 +755,8 @@ fun SettingsScreen(
 
             // 3.5 Beginner Help Guide Section
             CategoryHeading(text = "HELP & USER MANUAL")
-            Card(
+            LedgerCard(
                 modifier = Modifier.fillMaxWidth().testTag("help_guide_card"),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                shape = MaterialTheme.shapes.large,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
             ) {
                 SettingsActionRow(
                     title = "Beginner's Help Guide",
@@ -802,14 +769,7 @@ fun SettingsScreen(
 
             // 4. About card and Version details
             CategoryHeading(text = "ABOUT PROTOCOL")
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                shape = MaterialTheme.shapes.large,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-            ) {
+            LedgerCard {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1124,7 +1084,7 @@ fun UninstallProtectionVerifyDialog(
                     Box(
                         modifier = Modifier
                             .size(240.dp)
-                            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), RoundedCornerShape(24.dp))
+                            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), RoundedCornerShape(10.dp))
                             .padding(12.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -1200,12 +1160,14 @@ fun UninstallProtectionVerifyDialog(
 // Subordinate widgets definitions
 @Composable
 fun CategoryHeading(text: String) {
-    val heading = text.lowercase().split(" ").joinToString(" ") { word ->
-        word.replaceFirstChar { first -> first.uppercase() }
-    }
-    SettingsSectionTitle(
+    // The register's sections are lower-case column names, ruled off with a
+    // hairline, so a settings page scans like a table of contents.
+    val heading = text.lowercase()
+        .split(" ")
+        .joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
+    LedgerSectionRule(
         text = heading,
-        modifier = Modifier.padding(top = 2.dp, bottom = 1.dp)
+        modifier = Modifier.padding(top = 6.dp, bottom = 1.dp)
     )
 }
 
@@ -1220,26 +1182,12 @@ fun SettingsActionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
             .clickable { onClick() }
             .padding(horizontal = 16.dp, vertical = 14.dp)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(42.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(21.dp)
-            )
-        }
+        LedgerIconPlate(icon = icon)
 
         Spacer(modifier = Modifier.width(14.dp))
 
@@ -1247,7 +1195,6 @@ fun SettingsActionRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(2.dp))
@@ -1263,8 +1210,36 @@ fun SettingsActionRow(
         Icon(
             imageVector = Icons.Default.ChevronRight,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
-            modifier = Modifier.size(20.dp)
+            tint = MaterialTheme.colorScheme.outline,
+            modifier = Modifier.size(18.dp)
+        )
+    }
+}
+
+/**
+ * The settings icon plate: a square cut of the accent wash with a hairline
+ * border. Consistent at 38dp so a column of rows reads as one ruled list.
+ */
+@Composable
+fun LedgerIconPlate(
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    tint: Color = MaterialTheme.colorScheme.primary,
+    container: Color = MaterialTheme.colorScheme.primaryContainer
+) {
+    Box(
+        modifier = modifier
+            .size(38.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(container)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(4.dp)),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(19.dp)
         )
     }
 }
@@ -1285,20 +1260,7 @@ fun SettingsSwitchRow(
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(42.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(21.dp)
-            )
-        }
+        LedgerIconPlate(icon = icon)
 
         Spacer(modifier = Modifier.width(14.dp))
 
@@ -1306,7 +1268,6 @@ fun SettingsSwitchRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(2.dp))
@@ -1596,7 +1557,7 @@ fun PinChangeDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     singleLine = true,
                     placeholder = { Text("Enter PIN (4-16 digits)") },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = MaterialTheme.shapes.small,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = MaterialTheme.colorScheme.onSurface,
                         unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -1802,7 +1763,7 @@ fun PatternChangeDialog(
                 Box(
                     modifier = Modifier
                         .size(240.dp)
-                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), RoundedCornerShape(24.dp))
+                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), RoundedCornerShape(10.dp))
                         .padding(12.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -1980,7 +1941,7 @@ fun SecurityQuestionSetupDialog(
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = MaterialTheme.shapes.small,
                         color = MaterialTheme.colorScheme.surfaceVariant,
                         border = BorderStroke(1.dp, com.example.ui.theme.LocalAccentColor.current.copy(alpha = 0.3f))
                     ) {
@@ -2015,7 +1976,7 @@ fun SecurityQuestionSetupDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("question_spinner_trigger"),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = MaterialTheme.shapes.small,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                             colors = ButtonDefaults.outlinedButtonColors(
                                 contentColor = MaterialTheme.colorScheme.onSurface
@@ -2068,7 +2029,7 @@ fun SecurityQuestionSetupDialog(
                             label = { Text("Custom Security Question") },
                             placeholder = { Text("e.g., What is my grandmother's dream?") },
                             singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
+                            shape = MaterialTheme.shapes.small,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = MaterialTheme.colorScheme.onSurface,
                                 unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -2096,7 +2057,7 @@ fun SecurityQuestionSetupDialog(
                         label = { Text("Your Secret Answer") },
                         placeholder = { Text("Must be at least 3 characters") },
                         singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = MaterialTheme.shapes.small,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = MaterialTheme.colorScheme.onSurface,
                             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -2277,8 +2238,14 @@ fun AccentColorSelectorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        title = { Text("Select Accent Color", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface) },
+        containerColor = MaterialTheme.colorScheme.surface,
+        title = {
+            Text(
+                "Accent stamp",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -2311,13 +2278,13 @@ fun AccentColorSelectorDialog(
                             )
                         )
                         Spacer(modifier = Modifier.width(12.dp))
-                        // Visual color circle preview
+                        // A square swatch: the stamp the choice will produce.
                         Box(
                             modifier = Modifier
                                 .size(18.dp)
-                                .clip(CircleShape)
+                                .clip(RoundedCornerShape(3.dp))
                                 .background(colorObj)
-                                .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(3.dp))
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(option.second, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
@@ -2571,54 +2538,32 @@ fun PermissionStatusRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(vertical = 10.dp)
+            .padding(vertical = 11.dp)
             .testTag(testTag),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = description,
-                fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(10.dp))
 
-        Surface(
-            shape = CircleShape,
-            color = if (isChecked) {
-                MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-            } else {
-                MaterialTheme.colorScheme.error.copy(alpha = 0.12f)
-            },
-            modifier = Modifier.clickable { onClick() }
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Icon(
-                    imageVector = if (isChecked) Icons.Default.CheckCircle else Icons.Default.Cancel,
-                    contentDescription = null,
-                    tint = if (isChecked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(14.dp)
-                )
-                Text(
-                    text = if (isChecked) "Enabled" else "Configure",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isChecked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-                )
-            }
-        }
+        // Status is carried by the word as well as the tone, so it never relies
+        // on colour alone.
+        LedgerStamp(
+            label = if (isChecked) "Allowed" else "Needs setup",
+            tone = if (isChecked) StampTone.On else StampTone.Attention
+        )
     }
 }
 
@@ -2696,7 +2641,7 @@ fun PasswordChangeDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     singleLine = true,
                     placeholder = { Text("Enter Password (min 4 chars)") },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = MaterialTheme.shapes.small,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = MaterialTheme.colorScheme.onSurface,
                         unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -2901,7 +2846,7 @@ fun IntruderGalleryDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable { selectedFileForFullView = file },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.small,
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
                             ) {
                                 Column {

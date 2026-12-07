@@ -73,6 +73,22 @@ Update `versionCode` and `versionName` before a release. Test an in-place upgrad
 an existing installation. Manual workflow dispatch takes the existing release tag;
 it no longer publishes a release named after a branch.
 
+## Visual design
+
+The interface is drawn as a **Field Ledger**: cool paper, green and clay stamps,
+square-cut cards with hairlines instead of shadows, and IBM Plex Sans + Serif
+bundled in `app/src/main/res/font` (SIL OFL 1.1, licence alongside the fonts) so
+no device substitutes the type. The shared vocabulary lives in
+`app/src/main/java/com/example/ui/Ledger.kt`; tokens live in `ui/theme/`.
+
+- Design guide: [`docs/design/design-guide.md`](docs/design/design-guide.md) and
+  the Word version at `outputs/SafeLock-Design-Guide.docx`.
+- Design boards (drawn from the shipped tokens, not device screenshots):
+  `docs/design/board-*.png`, regenerated with `python tools/render-design-boards.py`.
+- Real Compose screenshots: `./gradlew :app:recordRoborazziDebug --tests
+  "com.example.ui.design.LedgerScreenshotTest"`, output in `app/build/outputs/roborazzi/`.
+- Regenerate the guide with `node tools/build-guide.js` (needs the `docx` npm package).
+
 ## Loop records
 
 - [Loop 1 audit, changes and next backlog](docs/loops/loop-1-report.md)
