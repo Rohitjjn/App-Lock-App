@@ -439,7 +439,7 @@ children.push(
   bullet('Lines stay under 80 characters. On a 411dp phone the body column is 22dp in from each edge, which holds about 40 characters.'),
   h2('Where the fonts live'),
   body(
-    'Seven faces are bundled in app/src/main/res/font: Plex Sans Light, Regular, Medium and SemiBold; Plex Serif Regular, Medium and SemiBold. They are drawn through two FontFamily values in ui/theme/Type.kt, and the licence travels with them in res/font/LICENSE-IBM-Plex.txt.'
+    'Seven faces are bundled in app/src/main/res/font: Plex Sans Light, Regular, Medium and SemiBold; Plex Serif Regular, Medium and SemiBold. They are drawn through two FontFamily values in ui/theme/Type.kt, and the licence text lives outside the resource folder in docs/build-support/FONT-LICENSES.md, because the Android resource merger only accepts .xml, .ttf, .ttc and .otf in a res directory.'
   ),
   muted('The face the reader needs installed: none. The app ships them.')
 );
@@ -554,7 +554,7 @@ children.push(
       ['MainActivity.kt', 'Bottom navigation rebuilt as the ruled footer.'],
       ['ui/LockScreen.kt, ui/OnboardingScreens.kt', 'Serif app name, square plates, bundled faces for clock styles.'],
       ['res/font/*.ttf (new)', 'Seven IBM Plex faces with the OFL licence.'],
-      ['ui/design/LedgerScreenshotTest.kt (new)', 'Roborazzi screenshots of the library in both themes and the keyhole plate.']
+      ['ui/AppListScreen.kt — AppLibraryLedgerPreview', 'A ViewModel-free render of the library for screenshot and preview review.']
     ],
     [3000, 6026]
   ),

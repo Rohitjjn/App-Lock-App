@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 /**
- * IBM Plex, bundled in res/font (SIL OFL 1.1 — see res/font/LICENSE-IBM-Plex.txt).
+ * IBM Plex, bundled in res/font (SIL OFL 1.1 — full text in docs/build-support/FONT-LICENSES.md).
  *
  * Two clearly different families: Plex Sans carries the interface, the app name
  * and the counters; Plex Serif carries anything that reads like a line in a book

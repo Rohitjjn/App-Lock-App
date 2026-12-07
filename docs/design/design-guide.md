@@ -111,7 +111,8 @@ on, and the tray carries a lock glyph as well as colour.
 
 IBM Plex, two clearly different families, both bundled in `app/src/main/res/font`
 (Plex Sans Light/Regular/Medium/SemiBold, Plex Serif Regular/Medium/SemiBold, SIL
-OFL 1.1 with the licence file). Sans = interface. Serif = page titles, the app name
+OFL 1.1; the licence text lives in `docs/build-support/FONT-LICENSES.md`, since Android
+only accepts `.xml`/`.ttf`/`.ttc`/`.otf` in a resource folder). Sans = interface. Serif = page titles, the app name
 on the lock screen, the voice of the book.
 
 | Role | Face | Size |
@@ -183,7 +184,7 @@ a 28dp green rule; the locked count is a quiet stamp, not a badge bubble.
 | `MainActivity.kt` | Ruled footer navigation; onboarding welcome card. |
 | `ui/LockScreen.kt`, `ui/OnboardingScreens.kt`, `ui/PasswordEntryPad.kt` | Serif app name, square plates, bundled faces, sentence-case labels. |
 | `res/font/*.ttf` (new) | Seven Plex faces + OFL licence. |
-| `app/src/test/.../design/LedgerScreenshotTest.kt` (new) | Roborazzi capture of library light/dark + plate. |
+| `ui/AppListScreen.kt` → `AppLibraryLedgerPreview` | ViewModel-free render for screenshot/preview review. |
 | `tools/render-design-boards.py`, `tools/build-guide.js` (new) | Regenerate the boards and this guide's Word version. |
 
 **Unchanged:** no ViewModel, repository, DAO, service, preference key or test tag
@@ -204,7 +205,7 @@ changed. Every saved user choice survives.
 ### Before merging
 
 1. `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`
-2. `./gradlew :app:recordRoborazziDebug --tests "com.example.ui.design.LedgerScreenshotTest"` → open `app/build/outputs/roborazzi/`
+2. Optionally capture `AppLibraryLedgerPreview` with Roborazzi or Android Studio's preview; this is a review artifact and is not part of the required CI job.
 3. `./gradlew :app:connectedDebugAndroidTest` on a device (test tags preserved)
 4. Walk the lock screen once per clock style and once with a custom accent colour.
 

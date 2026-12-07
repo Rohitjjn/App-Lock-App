@@ -58,8 +58,11 @@ fun ProtectionIllustration(
     accent: Color = MaterialTheme.colorScheme.primary,
     containerColor: Color = MaterialTheme.colorScheme.primaryContainer
 ) {
+    // Read every theme value before the draw scope: MaterialTheme is
+    // @Composable and the Canvas onDraw lambda is not.
     val ruleColor = MaterialTheme.colorScheme.outlineVariant
     val paper = MaterialTheme.colorScheme.surface
+    val tickColor = MaterialTheme.colorScheme.tertiary
     val transition = rememberInfiniteTransition(label = "idiom_plate")
     val breathe by transition.animateFloat(
         initialValue = 0.94f,
@@ -131,7 +134,7 @@ fun ProtectionIllustration(
 
         // A single gold tick marks the open edge of the window.
         drawLine(
-            color = MaterialTheme.colorScheme.tertiary,
+            color = tickColor,
             start = androidx.compose.ui.geometry.Offset(left + unit * 0.12f, top + unit * 0.10f),
             end = androidx.compose.ui.geometry.Offset(left + unit * 0.12f, top + unit * 0.42f),
             strokeWidth = unit * 0.03f
@@ -163,9 +166,7 @@ fun FeatureIllustration(
                 1.dp,
                 MaterialTheme.colorScheme.outlineVariant
             ),
-            modifier = Modifier
-                .size(64.dp)
-                .border(0.dp, Color.Transparent)
+            modifier = Modifier.size(64.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(30.dp))

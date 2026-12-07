@@ -85,9 +85,14 @@ no device substitutes the type. The shared vocabulary lives in
   the Word version at `outputs/SafeLock-Design-Guide.docx`.
 - Design boards (drawn from the shipped tokens, not device screenshots):
   `docs/design/board-*.png`, regenerated with `python tools/render-design-boards.py`.
-- Real Compose screenshots: `./gradlew :app:recordRoborazziDebug --tests
-  "com.example.ui.design.LedgerScreenshotTest"`, output in `app/build/outputs/roborazzi/`.
+- Real Compose screenshots: `AppLibraryLedgerPreview` in `ui/AppListScreen.kt` is a
+  ViewModel-free render of the library. Capture it with Roborazzi or inspect it in
+  Android Studio's Compose preview; screenshot capture is deliberately kept out of
+  the required CI job so design review cannot break the build.
 - Regenerate the guide with `node tools/build-guide.js` (needs the `docx` npm package).
+- Fonts: `app/src/main/res/font/` holds only `.ttf` files (Android's resource merger
+  rejects anything else there); the licence text is in
+  `docs/build-support/FONT-LICENSES.md`.
 
 ## Loop records
 
