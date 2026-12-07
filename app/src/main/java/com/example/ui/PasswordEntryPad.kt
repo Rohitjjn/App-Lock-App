@@ -170,7 +170,7 @@ fun PasswordEntryPad(
                 onDone = { handleUnlockVerify() }
             ),
             singleLine = true,
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(8.dp),
             isError = isWrong,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = passwordBorderColor,

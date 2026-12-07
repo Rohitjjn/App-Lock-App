@@ -106,8 +106,8 @@ fun SplashScreenContent(
         ) {
             Surface(
                 color = MaterialTheme.colorScheme.surface,
-                shape = MaterialTheme.shapes.extraLarge,
-                shadowElevation = 8.dp,
+                shape = MaterialTheme.shapes.large,
+                shadowElevation = 0.dp,
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .size(104.dp)
@@ -136,7 +136,7 @@ fun SplashScreenContent(
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(30.dp))
-            PageEyebrow(text = "PRIVATE BY DESIGN")
+            PageEyebrow(text = "Private by design")
         }
     }
 }
@@ -209,7 +209,7 @@ fun IntroScreensContent(
                     modifier = Modifier.size(196.dp)
                 )
                 Spacer(modifier = Modifier.height(24.dp))
-                PageEyebrow(text = "A SAFER EVERYDAY")
+                PageEyebrow(text = "A safer everyday")
                 Spacer(modifier = Modifier.height(11.dp))
                 Text(
                     text = pageData.title,
@@ -388,7 +388,7 @@ fun OnboardingPermissionsScreenContent(
                 modifier = Modifier.size(132.dp)
             )
             Spacer(modifier = Modifier.height(5.dp))
-            PageEyebrow(text = "ONE LAST STEP")
+            PageEyebrow(text = "One last step")
             Spacer(modifier = Modifier.height(9.dp))
             Text(
                 text = "Give SafeLock the access it needs",
@@ -408,10 +408,9 @@ fun OnboardingPermissionsScreenContent(
 
             // Required access is explained before each Android settings hand-off.
             Text(
-                text = "REQUIRED ACCESS",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold,
+                text = "Required access",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.Start).padding(bottom = 10.dp)
             )
 
@@ -484,10 +483,9 @@ fun OnboardingPermissionsScreenContent(
             )
 
             Text(
-                text = "OPTIONAL FEATURES",
-                style = MaterialTheme.typography.labelSmall,
+                text = "Optional features",
+                style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.Start).padding(bottom = 10.dp)
             )
 
@@ -629,7 +627,7 @@ fun PermissionCard(
             Box(
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .background(if (isActive) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {

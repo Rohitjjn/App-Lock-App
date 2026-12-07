@@ -1,0 +1,23 @@
+{
+  "name": "Field Ledger",
+  "description": "A reading-room register for a personal app lock: cool white paper, green-ruled column margins, ink-black-green type, and colour used only as a stamp that says locked, paused or needs attention. Type is IBM Plex, bundled with the app.",
+  "roles": {
+    "bg": "#EFF0EA",
+    "surface": "#F7F8F4",
+    "text": "#19211D",
+    "muted": "#5B655E",
+    "accent": "#1F6B57",
+    "accent_text": "#F7F8F4",
+    "paused": "#A3522E",
+    "attention": "#7A5B22",
+    "rule": "#D8DBD0"
+  },
+  "fonts": {
+    "display": { "family": "IBM Plex Serif", "fallback": "Georgia, 'Times New Roman', serif", "source": "bundled (SIL OFL 1.1, res/font)" },
+    "body": { "family": "IBM Plex Sans", "fallback": "'Helvetica Neue', Arial, sans-serif", "source": "bundled (SIL OFL 1.1, res/font)" }
+  },
+  "shape": { "radius": { "sm": "3px", "md": "6px", "lg": "8px" } },
+  "type_scale_ratio": 1.2,
+  "motion": "no entrance animation; 180ms colour change when an app entry becomes locked; a slow 3.2s breathe on the keyhole plate only",
+  "best_for": "A phone screen read one-handed in daylight, where the important question is 'is this locked right now?'"
+}
